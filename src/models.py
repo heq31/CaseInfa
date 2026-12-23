@@ -35,3 +35,9 @@ class WeatherAPI(BaseModel):
     # ответ API: погода на сегодня, прогноз на 7 дней
     current: CurWeather
     daily: WeekForecast
+
+class DiaryEntry(BaseModel):
+    day: date
+    city: str
+    temperature: float
+    note: str
