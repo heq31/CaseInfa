@@ -3,5 +3,10 @@
         "name": "Оренбург",
         "latitude": 51.76712,
         "longitude": 55.09883
+    },
+    {
+        "name": "Москва",
+        "latitude": 55.75204,
+        "longitude": 37.61781
     }
 ]
