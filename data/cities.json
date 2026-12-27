@@ -8,5 +8,25 @@
         "name": "Москва",
         "latitude": 55.75204,
         "longitude": 37.61781
+    },
+    {
+        "name": "Вашингтон",
+        "latitude": 38.89511,
+        "longitude": -77.03637
+    },
+    {
+        "name": "Стамбул",
+        "latitude": 41.01384,
+        "longitude": 28.94966
+    },
+    {
+        "name": "Сидней",
+        "latitude": -33.86785,
+        "longitude": 151.20732
+    },
+    {
+        "name": "Бандера",
+        "latitude": 29.72661,
+        "longitude": -99.07365
     }
 ]

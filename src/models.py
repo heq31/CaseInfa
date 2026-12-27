@@ -24,12 +24,15 @@ class CurWeather(BaseModel):
     weather_code: int = Field(ge=0)
 
 class WeekForecast(BaseModel):
-    # Прогноз на неделю: лист дат, лист макс температур, лист мин температур, лист осадков
+    # Прогноз на неделю: лист дат, лист макс температур, лист мин температур, лист осадков, лист кодов погоды
     # Такие назв, потому что API такие даёт
     time: list[date] = Field(min_length=7, max_length=7)
     temperature_2m_max: list[float] = Field(min_length=7, max_length=7)
     temperature_2m_min: list[float] = Field(min_length=7, max_length=7)
     precipitation_sum: list[float] = Field(min_length=7, max_length=7)
+    weather_code: list[int] = Field(min_length=7, max_length=7)
+    # API может не дать вероятность для какого-то дня, тогда приходит None
+    precipitation_probability_max: list[int | None] = Field(min_length=7, max_length=7)
 
 class WeatherAPI(BaseModel):
     # ответ API: погода на сегодня, прогноз на 7 дней

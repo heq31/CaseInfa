@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from src.forecast_service import forecast_rows, save_csv
+from src.forecast_service import forecast_rows, save_csv, weather_day_counts
 from src.models import City, WeekForecast
 
 BLUE, RED, GREEN = "#2563bf", "#cc4927", "#00796b"
@@ -83,14 +83,26 @@ class ForecastWindow(tk.Toplevel):
             plot.pack(expand=True, fill="both")
             self.plots.append(plot)
             plot.bind("<Configure>", self.redraw)
+        tables = ttk.Frame(body)
+        tables.pack(fill="x")
         columns = ("Дата", "Минимум, °C", "Максимум, °C", "Осадки, мм")
-        self.table = ttk.Treeview(body, columns=columns, show="headings", height=7)
+        self.table = ttk.Treeview(tables, columns=columns, show="headings", height=7)
         for col in columns:
             self.table.heading(col, text=col)
             self.table.column(col, anchor="center", width=140)
-        self.table.pack(fill="x")
+        self.table.pack(side="left", fill="x", expand=True)
         for day, low, high, mm in self.rows:
             self.table.insert("", "end", values=(day.strftime("%d.%m.%Y"), low, high, mm))
+
+        # Сколько дней из семи приходится на каждый вид погоды
+        self.summary = ttk.Treeview(tables, columns=("Погода", "Кол-во дней"),
+                                    show="headings", height=7)
+        for col, width in [("Погода", 190), ("Кол-во дней", 100)]:
+            self.summary.heading(col, text=col)
+            self.summary.column(col, anchor="center", width=width)
+        self.summary.pack(side="left", fill="y", padx=(10, 0))
+        for name, days in weather_day_counts(week.weather_code):
+            self.summary.insert("", "end", values=(name, days))
 
     def redraw(self, event=None):
         for rain, plot in enumerate(self.plots):

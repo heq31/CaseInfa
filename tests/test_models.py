@@ -58,7 +58,7 @@ def test_weather_response(weather_data):
     assert weather.daily.precipitation_sum[1] == 1.5
 
 
-@pytest.mark.parametrize("field", ["time", "temperature_2m_max", "temperature_2m_min", "precipitation_sum"])
+@pytest.mark.parametrize("field", ["time", "temperature_2m_max", "temperature_2m_min", "precipitation_sum", "weather_code", "precipitation_probability_max"])
 @pytest.mark.parametrize("length", [6, 8])
 def test_forecast_length(weather_data, field, length):
     daily = weather_data["daily"]

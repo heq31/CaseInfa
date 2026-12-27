@@ -22,5 +22,7 @@ def weather_data():
             "temperature_2m_max": [-2, 0, 1, -3, -4, -6, -5],
             "temperature_2m_min": [-7, -5, -4, -8, -9, -11, -10],
             "precipitation_sum": [0, 1.5, 0, 2, 0, 0, 3],
+            "weather_code": [0, 61, 3, 71, 0, 3, 73],
+            "precipitation_probability_max": [0, 80, 10, 90, None, 5, 100],
         },
     }

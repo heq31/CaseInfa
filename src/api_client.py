@@ -44,7 +44,7 @@ class ReqToAPI:
             "latitude": city.latitude,
             "longitude": city.longitude,
             "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code",
-            "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum",
+            "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code,precipitation_probability_max",
             "forecast_days": "7",
             "timezone": "auto"
         }  

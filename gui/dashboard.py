@@ -6,28 +6,8 @@ from tkinter import messagebox, simpledialog, ttk
 from gui import diary_window, forecast_window
 from src.api_client import ReqToAPI
 from src.city_repository import CityRepo
+from src.forecast_service import weather_icon
 from src.models import City, WeatherAPI
-
-
-def weather_icon(code: int) -> str:
-    # коды погоды
-    if code == 0:
-        return "☀ Ясно"
-    if code in (1, 2):
-        return "⛅ Переменная облачность"
-    if code == 3:
-        return "☁ Пасмурно"
-    if code in (45, 48):
-        return "≋ Туман"
-    if 51 <= code <= 57:
-        return "☂ Морось"
-    if 61 <= code <= 67 or 80 <= code <= 82:
-        return "☂ Дождь"
-    if 71 <= code <= 77 or code in (85, 86):
-        return "❄ Снег"
-    if code in (95, 96, 99):
-        return "⚡ Гроза"
-    return "—"
 
 
 class Dashboard:
@@ -59,9 +39,9 @@ class Dashboard:
         for button in (self.add, self.remove, self.refresh):
             button.pack(side="left", padx=(0, 6))
 
-        columns = ("Город", "Температура, °C", "Влажность, %", "Ветер, км/ч", "Погода")
+        columns = ("Город", "Температура, °C", "Влажность, %", "Ветер, км/ч", "Осадки, вероятность %", "Погода")
         self.table = ttk.Treeview(frame, columns=columns, show="headings", selectmode="browse", height=14)
-        for column, width in zip(columns, (180, 145, 130, 120, 220)):
+        for column, width in zip(columns, (160, 130, 120, 110, 170, 200)):
             self.table.heading(column, text=column)
             self.table.column(column, width=width, anchor="center")
         self.table.grid(row=1, column=0, sticky="nsew")
@@ -104,7 +84,7 @@ class Dashboard:
         self.diary.configure(state="normal" if hasattr(diary_window, "DiaryWindow") else "disabled")
 
     def insert_city(self, city: City) -> str:
-        return self.table.insert("", "end", values=(city.name, "—", "—", "—", "—"))
+        return self.table.insert("", "end", values=(city.name, "—", "—", "—", "—", "—"))
 
     def add_city(self):
         name = simpledialog.askstring("Добавить город", "Название города", parent=self.root)
@@ -159,7 +139,7 @@ class Dashboard:
                     messagebox.showerror("Добавление города", str(error), parent=self.root)
                 else:
                     name = self.table.item(row, "values")[0]
-                    self.table.item(row, values=(name, "—", "—", "—", str(error)))
+                    self.table.item(row, values=(name, "—", "—", "—", "—", str(error)))
                     self.weather.pop(row, None)
         self.update_buttons()
         if self.pending:
@@ -169,8 +149,12 @@ class Dashboard:
         self.weather[row] = weather
         current = weather.current
         name = self.table.item(row, "values")[0]
+        # Первый элемент прогноза — сегодняшний день
+        chance = weather.daily.precipitation_probability_max[0]
+        if chance is None:
+            chance = "—"
         self.table.item(row, values=(name, current.temperature_2m, current.relative_humidity_2m,
-                                     current.wind_speed_10m, weather_icon(current.weather_code)))
+                                     current.wind_speed_10m, chance, weather_icon(current.weather_code)))
         self.status_text = f"Последнее обновление: {datetime.now():%H:%M:%S}"
 
     def open_forecast(self):
